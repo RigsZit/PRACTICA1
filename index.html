@@ -1,0 +1,292 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planta Quest - RPG Educativo</title>
+    <style>
+        /* --- ESTILOS GENERALES Y ESTILO RPG --- */
+        body {
+            background-color: #1a2f1a;
+            color: #f0f7f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            width: 700px;
+            background-color: #2d4a34;
+            border: 4px solid #8ba888;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed #8ba888;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 { margin: 0; color: #a9dfbf; font-size: 24px; text-transform: uppercase; }
+        h2 { margin: 5px 0; font-size: 16px; color: #ddd; }
+
+        /* --- PANTALLAS --- */
+        .screen { display: none; }
+        .active { display: block; }
+
+        /* --- COMPONENTES --- */
+        .character-box {
+            display: flex;
+            align-items: center;
+            background-color: #1d3324;
+            border: 2px solid #557a5b;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .avatar {
+            font-size: 40px;
+            margin-right: 20px;
+            background: #2d4a34;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #8ba888;
+        }
+
+        .dialogue-text {
+            font-style: italic;
+            color: #e0eee0;
+            line-height: 1.4;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #3e6b48;
+            color: white;
+            border: 2px solid #8ba888;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #528d5f;
+            border-color: #fff;
+        }
+
+        /* --- MARCADORES --- */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #112215;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .highlight { color: #f39c12; font-weight: bold; }
+        .success-msg { color: #2ecc71; font-weight: bold; }
+        .error-msg { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <header>
+        <h1>Planta Quest</h1>
+        <h2>Aprendiz de Herbolaria</h2>
+    </header>
+
+    <div id="start-screen" class="screen active">
+        <p>¡Bienvenido, Aprendiz! Una extraña epidemia azota a nuestra aldea. El conocimiento moderno no ha sido suficiente; debemos recurrir al saber ancestral de la tierra y las plantas.</p>
+        <p>Tu misión es hablar con los 4 sabios mentores, aprender sobre los remedios naturales y salvar a los enfermos en 2 niveles críticos.</p>
+        <button style="width:100%; margin-top:20px;" onclick="changeScreen('level1-intro')">Comenzar Aventura</button>
+    </div>
+
+    <div id="level1-intro" class="screen">
+        <div class="status-bar">
+            <span>Nivel 1: El Brote Respiratorio</span>
+            <span>Progreso: <span class="highlight">0/2 Mentores</span></span>
+        </div>
+        <p>Los aldeanos sufren de una fuerte congestión respiratoria y tos severa generalizada. Tienes que consultar a los mentores de la montaña.</p>
+        
+        <div class="character-box">
+            <span class="avatar">👴🏽</span>
+            <div>
+                <strong>Don Amador (Sabio de las Sierras):</strong><br>
+                <span class="dialogue-text">"Para los pulmones cerrados y el pecho congestionado, busca las hojas plateadas del <strong>Eucalipto</strong>. El vapor de su esencia abre las vías como el viento abre las nubes."</span>
+            </div>
+        </div>
+
+        <button style="width:100%;" onclick="changeScreen('level1-mentor2')">Buscar al siguiente mentor</button>
+    </div>
+
+    <div id="level1-mentor2" class="screen">
+        <div class="status-bar">
+            <span>Nivel 1: El Brote Respiratorio</span>
+            <span>Progreso: <span class="highlight">1/2 Mentores</span></span>
+        </div>
+
+        <div class="character-box">
+            <span class="avatar">👵🏼</span>
+            <div>
+                <strong>Abuela Joxefa (Curandera del Valle):</strong><br>
+                <span class="dialogue-text">"La tos persistente debilita el cuerpo, hijo. El <strong>Gordolobo</strong> es una flor bendita; suaviza la garganta irritada y expulsa el mal del pecho."</span>
+            </div>
+        </div>
+
+        <button style="width:100%;" onclick="changeScreen('level1-challenge')">Regresar a la aldea a curar enfermos</button>
+    </div>
+
+    <div id="level1-challenge" class="screen">
+        <div class="status-bar">
+            <span>Nivel 1: El Desafío</span>
+            <span>Clínica de la Aldea</span>
+        </div>
+        <p>Un aldeano tose sin parar y apenas puede respirar debido a la congestión. ¿Qué plantas seleccionas para preparar la infusión y el vapor medicinal?</p>
+        
+        <p id="l1-feedback" style="min-height: 20px;"></p>
+
+        <div class="options-container">
+            <button onclick="checkLevel1(false, '¡No! El romero es antiséptico, pero la ruda es muy fuerte y peligrosa para el pecho.')">Romero y Ruda</button>
+            <button onclick="checkLevel1(true, '¡Excelente! El Eucalipto abrirá sus vías respiratorias y el Gordolobo calmará la tos.')">Eucalipto y Gordolobo</button>
+            <button onclick="checkLevel1(false, 'Incorrecto. La menta refresca, pero el aloe vera es para la piel, no ayudará a sus pulmones.')">Menta y Aloe Vera</button>
+            <button onclick="checkLevel1(false, 'Cerca, pero no. La manzanilla desinflama, pero no es la combinación ideal para esta crisis respiratoria.')">Manzanilla y Lavanda</button>
+        </div>
+    </div>
+
+    <div id="level2-intro" class="screen">
+        <div class="status-bar">
+            <span>Nivel 2: La Fiebre y el Dolor</span>
+            <span>Progreso: <span class="highlight">0/2 Mentores</span></span>
+        </div>
+        <p>¡Lograste contener el brote respiratorio! Pero ahora, una ola de fiebre alta y dolores articulares agudos ataca a los niños y ancianos de la aldea. Debes adentrarte en el bosque profundo.</p>
+        
+        <div class="character-box">
+            <span class="avatar">🧓🏾</span>
+            <div>
+                <strong>Maestra Tlanextli (Guardiana del Conocimiento):</strong><br>
+                <span class="dialogue-text">"La corteza del <strong>Sauce Blanco</strong> contiene el secreto para calmar el dolor del cuerpo y enfriar la sangre cuando la fiebre quema. Es el alivio de la naturaleza."</span>
+            </div>
+        </div>
+
+        <button style="width:100%;" onclick="changeScreen('level2-mentor4')">Buscar al último mentor</button>
+    </div>
+
+    <div id="level2-mentor4" class="screen">
+        <div class="status-bar">
+            <span>Nivel 2: La Fiebre y el Dolor</span>
+            <span>Progreso: <span class="highlight">1/2 Mentores</span></span>
+        </div>
+
+        <div class="character-box">
+            <span class="avatar">👨🏽‍🦱</span>
+            <div>
+                <strong>Nahual Tahi (Herbolario del Río):</strong><br>
+                <span class="dialogue-text">"Para combatir la infección que causa la fiebre y fortalecer el espíritu, usa las flores purpúreas de la <strong>Equinácea</strong>. Levanta las defensas del cuerpo."</span>
+            </div>
+        </div>
+
+        <button style="width:100%;" onclick="changeScreen('level2-challenge')">Ir al rescate de los niños y ancianos</button>
+    </div>
+
+    <div id="level2-challenge" class="screen">
+        <div class="status-bar">
+            <span>Nivel 2: El Desafío Final</span>
+            <span>Clínica de la Aldea</span>
+        </div>
+        <p>Los niños arden en fiebre y lloran por el dolor de articulaciones. ¿Qué combinación de plantas ancestrales salvará a la aldea definitivamente?</p>
+        
+        <p id="l2-feedback" style="min-height: 20px;"></p>
+
+        <div class="options-container">
+            <button onclick="checkLevel2(false, 'No. El jengibre calienta el cuerpo, lo que podría elevar más la fiebre en este estado.')">Jengibre y Limón</button>
+            <button onclick="checkLevel2(false, 'Incorrecto. El árnica es para golpes externos; no bajará la fiebre interna.')">Árnica y Caléndula</button>
+            <button onclick="checkLevel2(true, '¡Magistral! La corteza de Sauce Blanco actúa como analgésico y antitérmico (origen de la aspirina), y la Equinácea estimula el sistema inmune.')">Sauce Blanco y Equinácea</button>
+            <button onclick="checkLevel2(false, 'No es correcto. Aunque la valeriana los hará dormir, no atacará la infección ni bajará la fiebre.')">Valeriana y Pasiflora</button>
+        </div>
+    </div>
+
+    <div id="victory-screen" class="screen">
+        <div style="text-align: center;">
+            <span style="font-size: 60px;">🏆</span>
+            <h2 style="color: #2ecc71; font-size: 24px;">¡Héroe de la Herbolaria!</h2>
+            <p>Gracias a tus conocimientos y a la guía de <strong>Don Amador, Abuela Joxefa, Maestra Tlanextli y Tahi</strong>, has preparado los remedios correctos.</p>
+            <p>La epidemia ha sido erradicada y la aldea vuelve a sonreír. Has demostrado que el conocimiento ancestral es un tesoro invaluable.</p>
+            <hr style="border: 1px dashed #8ba888; margin: 20px 0;">
+            <button onclick="restartGame()">Jugar de Nuevo</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- LÓGICA DEL JUEGO (JAVASCRIPT) ---
+
+    // Función para cambiar entre pantallas ocultando las otras
+    function changeScreen(screenId) {
+        // Ocultar todas las pantallas
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(screen => screen.classList.remove('active'));
+        
+        // Mostrar la pantalla seleccionada
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Validación Nivel 1
+    function checkLevel1(isCorrect, message) {
+        const feedback = document.getElementById('l1-feedback');
+        if(isCorrect) {
+            feedback.className = "success-msg";
+            feedback.innerText = message + " ¡El brote cede! Avanzando al siguiente nivel...";
+            setTimeout(() => {
+                feedback.innerText = "";
+                changeScreen('level2-intro');
+            }, 3500);
+        } else {
+            feedback.className = "error-msg";
+            feedback.innerText = message + " Inténtalo de nuevo, el paciente aún te necesita.";
+        }
+    }
+
+    // Validación Nivel 2
+    function checkLevel2(isCorrect, message) {
+        const feedback = document.getElementById('l2-feedback');
+        if(isCorrect) {
+            feedback.className = "success-msg";
+            feedback.innerText = message + " ¡La fiebre ha bajado por completo!";
+            setTimeout(() => {
+                feedback.innerText = "";
+                changeScreen('victory-screen');
+            }, 3500);
+        } else {
+            feedback.className = "error-msg";
+            feedback.innerText = message + " No es la combinación correcta. Los síntomas persisten.";
+        }
+    }
+
+    // Reiniciar el juego
+    function restartGame() {
+        changeScreen('start-screen');
+    }
+</script>
+
+</body>
+</html>
